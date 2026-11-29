@@ -26,13 +26,14 @@ New firmware to try before it is released. Everything here is new and may still 
 
 <div class="firmware-section">
 
-## Euclid (beta b1)
+## Euclid (beta b2)
 
 <div class="firmware-header">
   <div class="firmware-image">🔢</div>
   <div class="firmware-description">
     <h4>What is new</h4>
     <ul>
+      <li>New in b2: a hidden settings screen for the encoder direction and a display turned by 180°. Hold the button 5 s without turning, or hold it while powering on. Turn to switch, click for the next page, SAVE+EXIT saves. One file for every module: you don't need the "reversed" option any more</li>
       <li>Real Euclidean rhythms: the hits are spread evenly over the length you set with LIMIT, not over 16 steps (E(3,8), E(5,12), E(7,12) ... now play as they should)</li>
       <li>OFFSET turns the pattern within its length; HITS goes up to the length</li>
       <li>Each circle shows exactly as many steps as the length</li>
@@ -42,7 +43,7 @@ New firmware to try before it is released. Everything here is new and may still 
   </div>
 </div>
 
-**Please test:** different LIMIT values with several HITS and OFFSET settings, the presets, random and random advance, save/load.
+**Please test:** the settings screen (both ways in, both settings, power off and on again), different LIMIT values with several HITS and OFFSET settings, the presets, random and random advance, save/load, and a fast external clock.
 
 {{< encoder_firmware_button hex="ARYTHMATIK_Euclid-beta" dir="beta" buttonText="Flash Euclid beta" oledImage="/images/arythmatik/beta/Euclid-beta_OLED.gif" >}}
 
