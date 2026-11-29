@@ -1,3 +1,4 @@
+{{- $dir := default "releases" (.Get "dir") -}}
 {{ if .Get "hex" }}
 {{ if .Get "oledImage" }}
 <div class="oled-preview-container">
@@ -10,7 +11,7 @@
   <button
     class="flash-button upload-button flash-button-old-bootloader"
     arduino-uploader
-    hex-href='/releases/{{ .Get "hex" | safeURL }}.nanoOldBootloader.hex'
+    hex-href='/{{ $dir }}/{{ .Get "hex" | safeURL }}.nanoOldBootloader.hex'
     board="nanoOldBootloader"
   >
     <span class="button-icon">⬆️</span>
@@ -22,7 +23,7 @@
     class="flash-button upload-button flash-button-nano"
     style="display: none;"
     arduino-uploader
-    hex-href='/releases/{{ .Get "hex" | safeURL }}.nano.hex'
+    hex-href='/{{ $dir }}/{{ .Get "hex" | safeURL }}.nano.hex'
     board="nano"
   >
     <span class="button-icon">⬆️</span>
@@ -35,7 +36,7 @@
     <button
       class="flash-button upload-button flash-button-reversed-old"
       arduino-uploader
-      hex-href='/releases/{{ .Get "hex" | safeURL }}.nanoOldBootloader.reversed.hex'
+      hex-href='/{{ $dir }}/{{ .Get "hex" | safeURL }}.nanoOldBootloader.reversed.hex'
       board="nanoOldBootloader"
     >
       <span class="button-icon">⬆️</span>
@@ -47,7 +48,7 @@
       class="flash-button upload-button flash-button-reversed"
       style="display: none;"
       arduino-uploader
-      hex-href='/releases/{{ .Get "hex" | safeURL }}.nano.reversed.hex'
+      hex-href='/{{ $dir }}/{{ .Get "hex" | safeURL }}.nano.reversed.hex'
       board="nano"
     >
       <span class="button-icon">⬆️</span>

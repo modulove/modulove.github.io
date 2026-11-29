@@ -13,6 +13,8 @@ The A-RYTH-MATIK is a versatile **6-channel gate/trigger generator** based on th
 
 > **Module not working as expected?** Flash the [DEBUG firmware](#hardware-test-debug) and check display, inputs and outputs in your browser on the [hardware test page](/arythmatik/test/).
 
+> **Want to try what comes next?** The [beta page](/arythmatik/beta/) has firmware that is not released yet: new concepts and upcoming changes, open for testing.
+
 ---
 
 <div class="firmware-section">
