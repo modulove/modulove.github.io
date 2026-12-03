@@ -24,10 +24,7 @@ Your saved settings stay: the EEPROM test only changes one spare byte and puts t
 ## 1. Flash the DEBUG firmware
 
 1. Connect the module's board to your computer by USB, in **Chrome** or **Edge**.
-2. Set **"Use new bootloader"** in the box below:
-   - **Arduino Nano with the new bootloader** (most Nanos from 2018 on): **checked**.
-   - **Older Nanos** and **LGT8F328P boards**: **unchecked**.
-   - Upload fails? Try the other setting.
+2. Nothing to set: the flasher finds the board (Arduino Nano or LGT8F328P) and its bootloader by itself.
 3. Click **Flash DEBUG Firmware**, pick the port and wait until the upload is complete.
 4. The module shows "A-RYTH-MATIK hardware test 2.0" and then its first test screen.
 
@@ -133,7 +130,7 @@ A healthy module shows hits for each patched output, a **delay of about 10–50 
 | Supply 4.2–4.7 V | VCC note in the Checks box | Normal when the module runs from USB only. |
 | EEPROM test failed | EEPROM: TEST FAILED | The board can't save settings – replace the Nano/LGT8F board. |
 | The page finds no port or gets no answer | – | Use a USB data cable (not charge-only), close the Arduino IDE and uploader tabs, and install the CH340 driver if your board needs one. Make sure the DEBUG firmware 2 is flashed. |
-| The firmware upload fails | – | Toggle "Use new bootloader". LGT8F328P boards: unchecked. |
+| The firmware upload fails | – | Follow the tips in the message under the button. "Show details / copy log" has a log you can send us. |
 
 ## Asking for help
 

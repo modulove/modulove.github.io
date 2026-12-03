@@ -1,0 +1,83 @@
+{{- /*
+  Nano flasher block (Web Serial, STK500v1): one button, auto-detects board, bootloader and speed.
+  Logic: static/js/nano-flasher.js (core) + static/js/nano-flasher-ui.js (this markup).
+  The scripts are loaded once per page by layouts/partials/extended_footer.html.
+
+  Context (dict):
+    hex         firmware base name, e.g. "ARYTHMATIK_Euclid"
+    dir         folder under the site root, default "releases"
+    buttonText  button label
+    lgt         true: <hex>.lgt8f328p.hex exists and is used on LGT8F328P boards
+    universal   true: the .nano.hex runs on ATmega328P and LGT8F328P alike (A-RYTH-MATIK)
+    reversed    true: show the "reversed encoder" option (<hex>.nano.reversed.hex)
+
+  Files loaded: /<dir>/<hex>.nano[.reversed].hex (fallback .nanoOldBootloader[.reversed].hex,
+  byte-identical), and /<dir>/<hex>.lgt8f328p.hex when lgt is true.
+*/ -}}
+<div class="flash-firmware nano-flasher"
+     data-hex="{{ .hex }}"
+     data-dir="{{ default "releases" .dir }}"
+     data-lgt="{{ if .lgt }}true{{ else }}false{{ end }}"
+     data-universal="{{ if .universal }}true{{ else }}false{{ end }}">
+  <button type="button" class="flash-button upload-button nf-start">
+    <span class="button-icon">⬆️</span>
+    <span>{{ with .buttonText }}{{ . | plainify }}{{ else }}Upload Firmware{{ end }}{{ if .reversed }}<span class="nf-rev-label" hidden> (Reversed Encoder)</span>{{ end }}</span>
+  </button>
+  <p class="nf-hint">Connect the module by USB and click. Board, bootloader and speed are found automatically.</p>
+
+  <!-- Progress Bar (hidden until upload starts) -->
+  <div class="upload-progress-container" hidden>
+    <div class="progress-bar-track">
+      <div class="progress-bar-fill"></div>
+    </div>
+    <div class="progress-stats">
+      <span class="progress-percent">0%</span>
+      <span class="progress-status">Connecting...</span>
+    </div>
+    <p class="nf-found" hidden></p>
+  </div>
+
+  <div class="nf-message" role="status" aria-live="polite" hidden>
+    <p class="nf-title"></p>
+    <p class="nf-note" hidden></p>
+    <ol class="nf-tips" hidden></ol>
+  </div>
+
+  <details class="nf-log" hidden>
+    <summary>Show details / copy log</summary>
+    <button type="button" class="nf-copy">Copy log</button>
+    <pre class="nf-log-text"></pre>
+  </details>
+
+  <div class="advanced-options">
+{{- if .reversed }}
+    <label class="checkbox-label">
+      <input type="checkbox" class="nf-reversed">
+      <span>Use reversed encoder direction</span>
+    </label>
+{{- end }}
+    <details class="nf-advanced">
+      <summary>Advanced</summary>
+      <label class="nf-field">
+        <span>Board</span>
+        <select class="nf-board">
+          <option value="auto" selected>Detect automatically (recommended)</option>
+          <option value="atmega">Arduino Nano (ATmega328P)</option>
+          <option value="lgt">LGT8F328P Nano</option>
+        </select>
+      </label>
+      <label class="nf-field">
+        <span>Speed</span>
+        <select class="nf-speed">
+          <option value="auto" selected>Automatic (tries 115200, then 57600)</option>
+          <option value="115200">115200 baud (new bootloader, Nulllab LGT)</option>
+          <option value="57600">57600 baud (old bootloader, most LGT boards)</option>
+        </select>
+      </label>
+      <label class="checkbox-label">
+        <input type="checkbox" class="nf-skip-verify">
+        <span>Skip verify (faster)</span>
+      </label>
+    </details>
+  </div>
+</div>

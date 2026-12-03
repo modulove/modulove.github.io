@@ -41,7 +41,7 @@ MVMNT (also known as SyncLFO) is a **smooth random CV and LFO generator** based 
 - **FREQ**: Sets the rate of modulation
 - **TRIG Input**: Track & Hold - freezes current voltage
 
-> **LGT8F328P boards:** the MVMNT firmware also runs on LGT8F328P Nano-compatible boards (32 MHz). Tick **Board is an LGT8F328P** below the button before flashing one - it uses a different build.
+> **LGT8F328P boards:** the MVMNT firmware also runs on LGT8F328P Nano-compatible boards (32 MHz). The flasher recognises an LGT8F328P board by itself and uses the LGT build.
 
 {{< firmware_button hex="MVMNT" buttonText="Flash MVMNT Firmware" lgt="true" oledImage="https://dl.modulove.de/module/mvmnt/img/SyncLFO_Firmware_UI_SmoothRandom_887x512.png" >}}
 
@@ -81,7 +81,7 @@ Written for MVMNT by **Mike**, a sound designer working in film, television and 
 
 > **The printed panel legend does not apply.** DRIFT reassigns all four knobs, so the silkscreened ELEVATE / STRETCH / SMOOTH / FLUCTUATE labels are not what the knobs do. The [DRIFT panel legend](https://github.com/modulove/MVMNT/blob/main/Firmware/DRIFT/PANEL.md) has the mapping.
 
-> **LGT8F328P boards:** DRIFT also runs on LGT8F328P Nano-compatible boards (32 MHz). Tick **Board is an LGT8F328P** below the button before flashing one - it uses a different build.
+> **LGT8F328P boards:** DRIFT also runs on LGT8F328P Nano-compatible boards (32 MHz). The flasher recognises an LGT8F328P board by itself and uses the LGT build.
 
 {{< firmware_button hex="DRIFT" buttonText="Flash DRIFT Firmware" lgt="true" >}}
 
@@ -117,7 +117,7 @@ Written for MVMNT by **Mike**, a sound designer working in film, television and 
 - **SYNC Input**: External clock for tempo sync
 - **Multiple Outputs**: Different waveforms and polarities
 
-> **LGT8F328P boards:** the SyncLFO firmware also runs on LGT8F328P Nano-compatible boards (32 MHz). Tick **Board is an LGT8F328P** below the button before flashing one - it uses a different build.
+> **LGT8F328P boards:** the SyncLFO firmware also runs on LGT8F328P Nano-compatible boards (32 MHz). The flasher recognises an LGT8F328P board by itself and uses the LGT build.
 
 {{< firmware_button hex="SyncLFO" buttonText="Flash SyncLFO Firmware" lgt="true" oledImage="https://dl.modulove.de/module/mvmnt/img/SyncLFO_Firmware_UI_SyncLFO_887x512.png" >}}
 
@@ -144,7 +144,7 @@ Written for MVMNT by **Mike**, a sound designer working in film, television and 
 
 ### 2. Select Firmware
 - Choose the firmware that matches your needs above
-- Click the appropriate button (Nano or Old Bootloader; for an LGT8F328P board tick the option under the button first)
+- Click the button. The flasher finds the board type (Nano or LGT8F328P) and its bootloader by itself
 
 ### 3. Flash Firmware
 - Your browser will prompt you to select the serial port
@@ -179,8 +179,7 @@ The name "MVMNT" (Movement) reflects the organic, breathing quality of the Bezie
 
 **Module doesn't respond:**
 - Check power connections
-- Verify correct board selection (Nano, Old Bootloader or LGT8F328P)
-- Try the opposite bootloader version
+- Flash again and read the message under the button: it shows which board was found and what to try next
 
 **No CV output:**
 - Check your power supply

@@ -431,7 +431,7 @@ Flash the DEBUG firmware with the button above, then open the test page and pres
 
 ### 2. Select Firmware
 - Choose the firmware that matches your needs above
-- Tick "Use new bootloader" only for a Nano with the new bootloader; leave it unticked for an old-bootloader Nano or an LGT8F328P board
+- Nothing to set: the flasher finds the board type and its bootloader by itself
 
 ### 3. Flash Firmware
 - Your browser will prompt you to select the serial port
@@ -459,8 +459,7 @@ Some modules have reversed encoder direction. If rotating the encoder moves para
 
 **Module doesn't respond:**
 - Check power connections
-- Verify correct board selection (Nano vs Old Bootloader)
-- Try the opposite bootloader version
+- Flash again and read the message under the button: it shows which board was found and what to try next
 
 **Wrong encoder direction:**
 - Use the reversed encoder firmware variant
