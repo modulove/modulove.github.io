@@ -1,5 +1,13 @@
-<!-- Arduino Web Uploader -->
+{{- /* Nano flasher (auto-detecting STK500 uploader) for firmware_button / encoder_firmware_button. */ -}}
+{{ if or (.HasShortcode "firmware_button") (.HasShortcode "encoder_firmware_button") }}
+<script src="{{ "js/nano-flasher.js" | relURL }}" defer></script>
+<script src="{{ "js/nano-flasher-ui.js" | relURL }}" defer></script>
+{{ end }}
+
+{{- /* Arduino Web Uploader (dbuezas v1.0.0): still used by the mod1_firmware shortcode only. */ -}}
+{{ if .HasShortcode "mod1_firmware" }}
 <script src="https://github.com/dbuezas/arduino-web-uploader/releases/download/v1.0.0/main.js"></script>
+{{ end }}
 
 <style>
   /* Pink Panther Color Scheme - Light Mode */
@@ -411,6 +419,145 @@
     pointer-events: none;
   }
 
+  /* Nano flasher (layouts/partials/nano-flasher.html, static/js/nano-flasher-ui.js) */
+  .nano-flasher [hidden] {
+    display: none !important;
+  }
+
+  .nf-hint {
+    margin: 0.2em 0 0.4em;
+    color: var(--muted);
+    font-size: 0.9em;
+  }
+
+  .nf-found {
+    margin: 0.8em 0 0;
+    font-size: 1.05em;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--foreground);
+  }
+
+  .nf-message {
+    margin-top: 1em;
+    padding: 1em 1.2em;
+    background: var(--background);
+    border: 2px solid var(--subtle);
+    border-left-width: 6px;
+    border-radius: 8px;
+  }
+
+  .nf-message.nf-ok {
+    border-color: #22c55e;
+  }
+
+  .nf-message.nf-error {
+    border-color: #ef4444;
+  }
+
+  .nf-title {
+    margin: 0;
+    font-size: 1.15em;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--foreground);
+  }
+
+  .nf-ok .nf-title::before {
+    content: "\2714\00a0";
+    color: #22c55e;
+  }
+
+  .nf-error .nf-title::before {
+    content: "\2716\00a0";
+    color: #ef4444;
+  }
+
+  .nf-note {
+    margin: 0.5em 0 0;
+    line-height: 1.5;
+    color: var(--foreground);
+  }
+
+  .nf-tips {
+    margin: 0.8em 0 0;
+    padding-left: 1.5em;
+    line-height: 1.5;
+    color: var(--foreground);
+  }
+
+  .nf-tips li {
+    margin: 0.4em 0;
+  }
+
+  .nf-log {
+    margin-top: 0.8em;
+    font-size: 0.9em;
+  }
+
+  .nf-log summary,
+  .nf-advanced summary {
+    cursor: pointer;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .nf-log pre {
+    max-height: 24em;
+    overflow: auto;
+    margin: 0.6em 0 0;
+    padding: 0.8em;
+    font-size: 0.8em;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .nf-copy {
+    margin: 0.6em 0 0;
+    padding: 0.4em 1em;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--accent);
+    background: transparent;
+    border: 2px solid var(--accent);
+    border-radius: 6px;
+  }
+
+  .nf-copy:hover {
+    background: var(--accent);
+    color: var(--background);
+  }
+
+  .nf-advanced {
+    margin: 0.4em 0;
+    color: var(--muted);
+    font-size: 0.9em;
+  }
+
+  .nf-field {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4em 0.8em;
+    margin: 0.7em 0;
+  }
+
+  .nf-field > span {
+    min-width: 4em;
+  }
+
+  .nf-field select {
+    flex: 1 1 16em;
+    max-width: 100%;
+    padding: 0.4em;
+    font: inherit;
+    color: var(--foreground);
+    background: var(--card-bg);
+    border: 1px solid var(--subtle);
+    border-radius: 6px;
+  }
+
   /* Feature Lists */
   .features {
     display: grid;
@@ -801,10 +948,11 @@
     }
   })();
 
-  // Firmware upload progress bar functionality
+  // Progress bar and option checkboxes for the arduino-web-uploader buttons (mod1_firmware shortcode).
+  // firmware_button / encoder_firmware_button use the Nano flasher instead (static/js/nano-flasher-ui.js).
   document.addEventListener('DOMContentLoaded', function() {
     // Initialize all firmware upload sections with progress bar monitoring
-    document.querySelectorAll('.flash-firmware').forEach(function(section) {
+    document.querySelectorAll('.flash-firmware:not(.nano-flasher)').forEach(function(section) {
       const uploadButtons = section.querySelectorAll('.upload-button');
       const progressContainer = section.querySelector('.upload-progress-container');
       const progressFill = section.querySelector('.progress-bar-fill');
@@ -914,33 +1062,6 @@
           const showNewBootloader = bootloaderToggle && bootloaderToggle.checked;
           if (nanoButton) nanoButton.style.display = showNewBootloader ? 'flex' : 'none';
           if (oldBootloaderButton) oldBootloaderButton.style.display = showNewBootloader ? 'none' : 'flex';
-        }
-      });
-    });
-
-    // Handle encoder direction toggle checkboxes
-    document.querySelectorAll('.encoder-toggle').forEach(function(checkbox) {
-      checkbox.addEventListener('change', function() {
-        const flashFirmwareDiv = this.closest('.flash-firmware');
-        const normalButtons = flashFirmwareDiv.querySelectorAll('.upload-button.flash-button-nano, .upload-button.flash-button-old-bootloader');
-        const reversedSection = flashFirmwareDiv.querySelector('.reversed-encoder-section');
-        const bootloaderToggle = flashFirmwareDiv.querySelector('.bootloader-toggle');
-
-        if (reversedSection) {
-          if (this.checked) {
-            reversedSection.style.display = 'block';
-            normalButtons.forEach(btn => btn.style.display = 'none');
-          } else {
-            reversedSection.style.display = 'none';
-            const showNewBootloader = bootloaderToggle && bootloaderToggle.checked;
-            normalButtons.forEach(btn => {
-              if (btn.classList.contains('flash-button-nano')) {
-                btn.style.display = showNewBootloader ? 'flex' : 'none';
-              } else if (btn.classList.contains('flash-button-old-bootloader')) {
-                btn.style.display = showNewBootloader ? 'none' : 'flex';
-              }
-            });
-          }
         }
       });
     });
