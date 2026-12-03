@@ -14,9 +14,9 @@ description: "Beta firmware for A-RYTH-MATIK testers: new concepts and upcoming 
 
 New firmware to try before it is released. Everything here is new and may still change; each one shows "beta" and its version on the start screen.
 
-**How to flash:** exactly as on the [firmware page](/arythmatik/): connect the module by USB (Eurorack power off) and press the button. The flasher finds the board (Arduino Nano or LGT8F328P) and its bootloader by itself; the same files run on both. Euclid, Diptych, Cartograph and aColony set the encoder direction in their own menu, BeatSeq and Zeitmaschine in the module setup, so they have no "reversed encoder" option.
+**How to flash:** exactly as on the [firmware page](/arythmatik/): connect the module by USB (Eurorack power off) and press the button. The flasher finds the board (Arduino Nano or LGT8F328P) and its bootloader by itself; the same files run on both. Every beta sets the encoder direction in the module setup, so there is no "reversed encoder" option.
 
-**Module setup (BeatSeq, Zeitmaschine):** hold the encoder button while switching the module on. ENCODER: turn the knob clockwise, the module finds out which encoder it has. PANEL: normal or upside down (display turned, CLK and RST swapped, OUT1-3 swapped with OUT4-6). SAVE: click. The setup belongs to the module and stays when you flash other firmware.
+**Module setup (all betas):** hold the encoder button while switching the module on. ENCODER: turn the knob clockwise, the module finds out which encoder it has. PANEL: normal or upside down (display turned, CLK and RST swapped, OUT1-3 swapped with OUT4-6). SAVE: click. The setup belongs to the module and stays when you flash other firmware. Your module is mounted upside down? Set PANEL to UPSIDE DOWN once, and every beta follows it.
 
 **Going back:** flash any firmware from the [firmware page](/arythmatik/) at any time.
 
@@ -87,14 +87,14 @@ New firmware to try before it is released. Everything here is new and may still 
 
 <div class="firmware-section">
 
-## Euclid (beta b2)
+## Euclid (beta b3)
 
 <div class="firmware-header">
   <div class="firmware-image">🔢</div>
   <div class="firmware-description">
     <h4>What is new</h4>
     <ul>
-      <li>New in b2: a hidden settings screen for the encoder direction and a display turned by 180°. Hold the button 5 s without turning, or hold it while powering on. Turn to switch, click for the next page, SAVE+EXIT saves. One file for every module: you don't need the "reversed" option any more</li>
+      <li>New in b3: the module setup (hold the button while switching on) replaces the settings screen of b2. Upside down now also swaps CLK/RST and the outputs. If you saved "180°" in b2 on a normal panel, set PANEL back to NORMAL</li>
       <li>Real Euclidean rhythms: the hits are spread evenly over the length you set with LIMIT, not over 16 steps (E(3,8), E(5,12), E(7,12) ... now play as they should)</li>
       <li>OFFSET turns the pattern within its length; HITS goes up to the length</li>
       <li>Each circle shows exactly as many steps as the length</li>
@@ -104,7 +104,7 @@ New firmware to try before it is released. Everything here is new and may still 
   </div>
 </div>
 
-**Please test:** the settings screen (both ways in, both settings, power off and on again), different LIMIT values with several HITS and OFFSET settings, the presets, random and random advance, save/load, and a fast external clock.
+**Please test:** the module setup (encoder, panel, power off and on again), different LIMIT values with several HITS and OFFSET settings, the presets, random and random advance, save/load, and a fast external clock.
 
 {{< encoder_firmware_button hex="ARYTHMATIK_Euclid-beta" dir="beta" reversed="false" buttonText="Flash Euclid beta" oledImage="/images/arythmatik/beta/Euclid-beta_OLED.gif" >}}
 
@@ -114,7 +114,7 @@ New firmware to try before it is released. Everything here is new and may still 
 
 <div class="firmware-section">
 
-## Diptych (beta b1, formerly DualGrids)
+## Diptych (beta b2, formerly DualGrids)
 
 <div class="firmware-header">
   <div class="firmware-image">🗺️</div>
@@ -142,7 +142,7 @@ New firmware to try before it is released. Everything here is new and may still 
 
 <div class="firmware-section">
 
-## Quantum Sequencer (beta b1)
+## Quantum Sequencer (beta b2)
 
 <div class="firmware-header">
   <div class="firmware-image">⚛️</div>
@@ -162,7 +162,7 @@ New firmware to try before it is released. Everything here is new and may still 
 - **Press + turn**: next or previous page (Global, CH1-CH6) · **Double click**: the RST action now
 - **Hold**: undo / redo the last pattern change
 
-{{< encoder_firmware_button hex="ARYTHMATIK_QuantumSequencer" dir="beta" buttonText="Flash Quantum Sequencer beta" oledImage="/images/arythmatik/beta/QuantumSequencer_OLED.gif" >}}
+{{< encoder_firmware_button hex="ARYTHMATIK_QuantumSequencer" dir="beta" reversed="false" buttonText="Flash Quantum Sequencer beta" oledImage="/images/arythmatik/beta/QuantumSequencer_OLED.gif" >}}
 
 </div>
 
@@ -170,7 +170,7 @@ New firmware to try before it is released. Everything here is new and may still 
 
 <div class="firmware-section">
 
-## Red Dots (beta b1)
+## Red Dots (beta b2)
 
 <div class="firmware-header">
   <div class="firmware-image">🔴</div>
@@ -189,7 +189,7 @@ New firmware to try before it is released. Everything here is new and may still 
 - **Turn**: tempo (own clock) · **Press + turn**: MU (density / mutation) · **Click**: clock card
 - **Double click**: BIG BANG (new universe, click again to confirm) · **Hold**: menu (dividers, output modes, engine ...)
 
-{{< encoder_firmware_button hex="ARYTHMATIK_RedDots" dir="beta" buttonText="Flash Red Dots beta" oledImage="/images/arythmatik/beta/RedDots_OLED.gif" >}}
+{{< encoder_firmware_button hex="ARYTHMATIK_RedDots" dir="beta" reversed="false" buttonText="Flash Red Dots beta" oledImage="/images/arythmatik/beta/RedDots_OLED.gif" >}}
 
 </div>
 
@@ -197,7 +197,7 @@ New firmware to try before it is released. Everything here is new and may still 
 
 <div class="firmware-section">
 
-## xRoads (beta b1)
+## xRoads (beta b2)
 
 <div class="firmware-header">
   <div class="firmware-image">🎲</div>
@@ -213,7 +213,7 @@ New firmware to try before it is released. Everything here is new and may still 
 
 **Controls:** turn = select, click = edit, press + turn = steps of 10 · **Double click**: clear the statistics (click to undo) · **Hold**: force fate while held
 
-{{< encoder_firmware_button hex="ARYTHMATIK_xRoads" dir="beta" buttonText="Flash xRoads beta" oledImage="/images/arythmatik/beta/xRoads_OLED.gif" >}}
+{{< encoder_firmware_button hex="ARYTHMATIK_xRoads" dir="beta" reversed="false" buttonText="Flash xRoads beta" oledImage="/images/arythmatik/beta/xRoads_OLED.gif" >}}
 
 </div>
 
@@ -221,7 +221,7 @@ New firmware to try before it is released. Everything here is new and may still 
 
 <div class="firmware-section">
 
-## Rendezvous (beta b1, formerly Twin Paradox)
+## Rendezvous (beta b2, formerly Twin Paradox)
 
 <div class="firmware-header">
   <div class="firmware-image">👯</div>
@@ -238,7 +238,7 @@ New firmware to try before it is released. Everything here is new and may still 
 
 **Controls:** turn = select, click = edit, press + turn = coarse steps · **Double click**: twins home · **Hold**: next chaos level (click to undo)
 
-{{< encoder_firmware_button hex="ARYTHMATIK_Rendezvous" dir="beta" buttonText="Flash Rendezvous beta" oledImage="/images/arythmatik/beta/Rendezvous_OLED.gif" >}}
+{{< encoder_firmware_button hex="ARYTHMATIK_Rendezvous" dir="beta" reversed="false" buttonText="Flash Rendezvous beta" oledImage="/images/arythmatik/beta/Rendezvous_OLED.gif" >}}
 
 </div>
 
@@ -246,7 +246,7 @@ New firmware to try before it is released. Everything here is new and may still 
 
 <div class="firmware-section">
 
-## Cartograph (beta b1)
+## Cartograph (beta b2)
 
 <div class="firmware-header">
   <div class="firmware-image">🥁</div>
@@ -274,7 +274,7 @@ New firmware to try before it is released. Everything here is new and may still 
 
 <div class="firmware-section">
 
-## aColony (beta b1)
+## aColony (beta b2)
 
 <div class="firmware-header">
   <div class="firmware-image">🧬</div>
