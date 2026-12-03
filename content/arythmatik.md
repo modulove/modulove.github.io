@@ -175,11 +175,11 @@ _Formerly called Pong._
   <div class="firmware-description">
     <h4>Features</h4>
     <ul>
-      <li>A playable ping-pong game: you play the right paddle with the encoder, the computer the left one</li>
-      <li>1-3 balls with different speeds</li>
-      <li>Adjustable gravity and bounce: arcs, and balls that die down and get launched again</li>
-      <li>Every wall and paddle hit fires a trigger on its own output, OUT6 on every hit</li>
-      <li>Follows a clock at CLK (physics steps per clock), optional quantize to the clock</li>
+      <li>Three physics modes (parameter MODE): PONG, the playable game; PENDULUM, a double pendulum; ORBIT, 1-3 bodies circling a gravity well</li>
+      <li>PONG: you play the right paddle, the computer the left one; 1-3 balls with different speeds, gravity and bounce make arcs and balls that die down and get served again</li>
+      <li>PENDULUM: two arms swing in two rhythms that drift against each other; from ENERGY 7 up it gets chaotic</li>
+      <li>ORBIT: fast close to the well, slow far out; each round takes a set number of clock pulses, so the pattern repeats with the clock</li>
+      <li>Every event fires a trigger on its own output, OUT6 on every event; follows a clock at CLK, optional quantize</li>
       <li>Settings are saved automatically</li>
     </ul>
   </div>
@@ -187,13 +187,18 @@ _Formerly called Pong._
 
 **Perfect for:** Experimental rhythms, chaotic patterns, visual performance
 
+**Outputs:**
+- **PONG:** OUT1 left wall · OUT2 right wall · OUT3 top or bottom wall · OUT4 computer's paddle · OUT5 your paddle
+- **PENDULUM:** OUT1/OUT2 upper/lower bob crosses the centre line · OUT3/OUT4 upper/lower arm turns back · OUT5 an arm swings over the top
+- **ORBIT:** OUT1-4 a body passes gate 1-4 (12, 3, 6, 9 o'clock) · OUT5 a body passes closest to the well
+
 **Controls:**
-- **Turn**: Move your paddle
-- **Click**: Show the next parameter (gravity, bounce, balls, speed, steps per clock, quantize)
+- **Turn**: PONG: move your paddle · PENDULUM: push the upper arm · ORBIT: turn the orbits
+- **Click**: Show the parameter (MODE first, then the parameters of the running mode); click again for the next one
 - **Press + Turn**: Change the shown parameter
-- **Long Press**: New serve with a new random pattern
-- **CLK Input**: The game runs in sync with the clock
-- **RST Input**: Restart the serve (the same pattern again)
+- **Long Press**: New start with a new random pattern
+- **CLK Input**: Runs in sync with the clock
+- **RST Input**: Start again (the same pattern again)
 
 [Full manual](https://github.com/modulove/A-RYTH-MATIK/tree/main/Firmware/ARYTHMATIK_Ping)
 

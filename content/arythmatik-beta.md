@@ -12,15 +12,15 @@ description: "Beta firmware for A-RYTH-MATIK testers: new concepts and upcoming 
 
 # A-RYTH-MATIK Beta Firmware
 
-New firmware to try before it is released. Everything here is new and may still change; most of it shows "beta" and its version on the start screen.
+New firmware to try before it is released. Everything here is new and may still change; each one shows "beta" and its version on the start screen.
 
-**How to flash:** exactly as on the [firmware page](/arythmatik/): connect the module by USB (Eurorack power off), pick the options under the button and press it. The same files run on an Arduino Nano and on an LGT8F328P Nano board.
+**How to flash:** exactly as on the [firmware page](/arythmatik/): connect the module by USB (Eurorack power off) and press the button. The flasher finds the board (Arduino Nano or LGT8F328P) and its bootloader by itself; the same files run on both. Euclid, Diptych, Cartograph and aColony set the encoder direction in their own menu, so they have no "reversed encoder" option.
 
 **Going back:** flash any firmware from the [firmware page](/arythmatik/) at any time.
 
 **Feedback:** tell us what you patched, what you heard and anything that felt odd, and which beta you used (the version on the start screen). Open an issue on [GitHub](https://github.com/modulove/A-RYTH-MATIK/issues) and put "beta" and the firmware name in the title.
 
-**Source:** the code of every beta is in the [beta branch](https://github.com/modulove/A-RYTH-MATIK/tree/beta/Firmware) of the A-RYTH-MATIK repository, the Ping beta in the [ping-gravity branch](https://github.com/modulove/A-RYTH-MATIK/tree/ping-gravity/Firmware/ARYTHMATIK_Ping). Cartograph, Red Dots and aColony contain GPL-3.0 code or data and are licensed under the GPL-3.0; see the LICENSE file in their folders.
+**Source:** every beta has its own folder in the [A-RYTH-MATIK repository](https://github.com/modulove/A-RYTH-MATIK/tree/main/Firmware), for example [ARYTHMATIK_Euclid-beta](https://github.com/modulove/A-RYTH-MATIK/tree/main/Firmware/ARYTHMATIK_Euclid-beta). Cartograph, Red Dots and aColony contain GPL-3.0 code or data and are licensed under the GPL-3.0; see the LICENSE file in their folders.
 
 ---
 
@@ -45,39 +45,7 @@ New firmware to try before it is released. Everything here is new and may still 
 
 **Please test:** the settings screen (both ways in, both settings, power off and on again), different LIMIT values with several HITS and OFFSET settings, the presets, random and random advance, save/load, and a fast external clock.
 
-{{< encoder_firmware_button hex="ARYTHMATIK_Euclid-beta" dir="beta" buttonText="Flash Euclid beta" oledImage="/images/arythmatik/beta/Euclid-beta_OLED.gif" >}}
-
-</div>
-
----
-
-<div class="firmware-section">
-
-## Ping (beta, PONG + PENDULUM + ORBIT)
-
-<div class="firmware-header">
-  <div class="firmware-image">🏓</div>
-  <div class="firmware-description">
-    <h4>What is new</h4>
-    <ul>
-      <li>New parameter MODE, the first in the list: PONG (the game, as before), PENDULUM (a double pendulum) and ORBIT (1-3 bodies circling a gravity well)</li>
-      <li>PENDULUM: the two arms swing in two rhythms that drift against each other; from ENERGY 7 up it gets chaotic. Turning pushes the upper arm</li>
-      <li>ORBIT: fast close to the well, slow far out; each round takes ROUND clock pulses and the bodies keep a RATIO, so the pattern repeats with the clock. Turning turns the orbits</li>
-      <li>Bigger parameter popup: the name on a white bar, the value in big letters, shown for 3 s</li>
-    </ul>
-  </div>
-</div>
-
-**Outputs:** every event fires a 10 ms trigger, OUT6 fires on every event.
-- **PONG:** OUT1 left wall · OUT2 right wall · OUT3 top or bottom wall · OUT4 computer's paddle · OUT5 your paddle
-- **PENDULUM:** OUT1/OUT2 upper/lower bob crosses the centre line · OUT3/OUT4 upper/lower arm turns back · OUT5 an arm swings over the top
-- **ORBIT:** OUT1-4 a body passes gate 1-4 (12, 3, 6, 9 o'clock) · OUT5 a body passes closest to the well
-
-**Controls:** turn = paddle / push / turn the orbits · **Click**: show the parameter, click again for the next one · **Press + turn**: change it · **Long press**: new start with a new pattern
-
-**Please test:** all three modes with and without a clock at CLK, the parameters of each mode, long press and RST. This beta has no start screen; you know you have it when MODE is the first parameter.
-
-{{< encoder_firmware_button hex="ARYTHMATIK_Ping-beta" dir="beta" buttonText="Flash Ping beta" oledImage="/images/arythmatik/Pong_OLED.gif" >}}
+{{< encoder_firmware_button hex="ARYTHMATIK_Euclid-beta" dir="beta" reversed="false" buttonText="Flash Euclid beta" oledImage="/images/arythmatik/beta/Euclid-beta_OLED.gif" >}}
 
 </div>
 
@@ -105,7 +73,7 @@ New firmware to try before it is released. Everything here is new and may still 
 - **Click**: switch the active grid · **Double click**: anchor both cursors · **Triple click**: probability per voice
 - **Hold**: menu (clock mode, dividers, fill, length, RST mode, output mode ...); in the menu turn = select, click = edit
 
-{{< encoder_firmware_button hex="ARYTHMATIK_Diptych" dir="beta" buttonText="Flash Diptych beta" oledImage="/images/arythmatik/beta/Diptych_OLED.gif" >}}
+{{< encoder_firmware_button hex="ARYTHMATIK_Diptych" dir="beta" reversed="false" buttonText="Flash Diptych beta" oledImage="/images/arythmatik/beta/Diptych_OLED.gif" >}}
 
 </div>
 
@@ -237,7 +205,7 @@ New firmware to try before it is released. Everything here is new and may still 
 - **Double click**: back to step 1 · **Triple click**: dice (random jump on the map, double click to undo)
 - **Hold**: menu (tempo, clock resolution 4/8/24 PPQN, swing, trigger length, save, init)
 
-{{< encoder_firmware_button hex="ARYTHMATIK_Cartograph" dir="beta" buttonText="Flash Cartograph beta" oledImage="/images/arythmatik/beta/Cartograph_OLED.gif" >}}
+{{< encoder_firmware_button hex="ARYTHMATIK_Cartograph" dir="beta" reversed="false" buttonText="Flash Cartograph beta" oledImage="/images/arythmatik/beta/Cartograph_OLED.gif" >}}
 
 </div>
 
@@ -265,7 +233,7 @@ New firmware to try before it is released. Everything here is new and may still 
 - **Edit view:** turn / press + turn = move the cursor, click = toggle the cell, double click = next layer (seed, outputs 1-6), triple click = clear the layer (asks first)
 - **Outputs:** OUT1-5 = trigger sets 1-5, OUT6 = set 6 or end of cycle
 
-{{< encoder_firmware_button hex="ARYTHMATIK_aColony" dir="beta" buttonText="Flash aColony beta" oledImage="/images/arythmatik/beta/aColony_OLED.gif" >}}
+{{< encoder_firmware_button hex="ARYTHMATIK_aColony" dir="beta" reversed="false" buttonText="Flash aColony beta" oledImage="/images/arythmatik/beta/aColony_OLED.gif" >}}
 
 </div>
 
