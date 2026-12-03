@@ -50,7 +50,7 @@ New firmware to try before it is released. Everything here is new and may still 
 
 **Please test:** editing, the chain and pattern switching, an external clock at CLK (also fast), RST, swing, and that patterns are kept after switching off.
 
-{{< encoder_firmware_button hex="ARYTHMATIK_BeatSeq" dir="beta" reversed="false" buttonText="Flash BeatSeq beta" oledImage="/images/arythmatik/beta/BeatSeq_OLED.gif" >}}
+{{< encoder_firmware_button hex="ARYTHMATIK_BeatSeq" reversed="false" buttonText="Flash BeatSeq beta" oledImage="/images/arythmatik/beta/BeatSeq_OLED.gif" >}}
 
 </div>
 
@@ -79,7 +79,7 @@ New firmware to try before it is released. Everything here is new and may still 
 
 **Please test:** rates and step masks against a reference, swing, start/stop, RST in both modes, an external clock at different PPQN, and that settings are kept after switching off.
 
-{{< encoder_firmware_button hex="ARYTHMATIK_Zeitmaschine" dir="beta" reversed="false" buttonText="Flash Zeitmaschine beta" oledImage="/images/arythmatik/beta/Zeitmaschine_OLED.gif" >}}
+{{< encoder_firmware_button hex="ARYTHMATIK_Zeitmaschine" reversed="false" buttonText="Flash Zeitmaschine beta" oledImage="/images/arythmatik/beta/Zeitmaschine_OLED.gif" >}}
 
 </div>
 
@@ -106,7 +106,7 @@ New firmware to try before it is released. Everything here is new and may still 
 
 **Please test:** the module setup (encoder, panel, power off and on again), different LIMIT values with several HITS and OFFSET settings, the presets, random and random advance, save/load, and a fast external clock.
 
-{{< encoder_firmware_button hex="ARYTHMATIK_Euclid-beta" dir="beta" reversed="false" buttonText="Flash Euclid beta" oledImage="/images/arythmatik/beta/Euclid-beta_OLED.gif" >}}
+{{< encoder_firmware_button hex="ARYTHMATIK_Euclid-beta" reversed="false" buttonText="Flash Euclid beta" oledImage="/images/arythmatik/beta/Euclid-beta_OLED.gif" >}}
 
 </div>
 
@@ -137,7 +137,7 @@ New firmware to try before it is released. Everything here is new and may still 
 
 Your Euclid slots are taken over at the first start. Euclid XOX keeps drawn patterns in its slots, so after going back to Euclid the slots start fresh with the presets.
 
-{{< encoder_firmware_button hex="ARYTHMATIK_Euclid-XOX" dir="beta" reversed="false" buttonText="Flash Euclid XOX beta" oledImage="/images/arythmatik/beta/EuclidXOX_OLED.gif" >}}
+{{< encoder_firmware_button hex="ARYTHMATIK_Euclid-XOX" reversed="false" buttonText="Flash Euclid XOX beta" oledImage="/images/arythmatik/beta/EuclidXOX_OLED.gif" >}}
 
 </div>
 
@@ -165,7 +165,7 @@ Your Euclid slots are taken over at the first start. Euclid XOX keeps drawn patt
 - **Click**: switch the active grid · **Double click**: anchor both cursors · **Triple click**: probability per voice
 - **Hold**: menu (clock mode, dividers, fill, length, RST mode, output mode ...); in the menu turn = select, click = edit
 
-{{< encoder_firmware_button hex="ARYTHMATIK_Diptych" dir="beta" reversed="false" buttonText="Flash Diptych beta" oledImage="/images/arythmatik/beta/Diptych_OLED.gif" >}}
+{{< encoder_firmware_button hex="ARYTHMATIK_Diptych" reversed="false" buttonText="Flash Diptych beta" oledImage="/images/arythmatik/beta/Diptych_OLED.gif" >}}
 
 </div>
 
@@ -193,7 +193,7 @@ Your Euclid slots are taken over at the first start. Euclid XOX keeps drawn patt
 - **Press + turn**: next or previous page (Global, CH1-CH6) · **Double click**: the RST action now
 - **Hold**: undo / redo the last pattern change
 
-{{< encoder_firmware_button hex="ARYTHMATIK_QuantumSequencer" dir="beta" reversed="false" buttonText="Flash Quantum Sequencer beta" oledImage="/images/arythmatik/beta/QuantumSequencer_OLED.gif" >}}
+{{< encoder_firmware_button hex="ARYTHMATIK_QuantumSequencer" reversed="false" buttonText="Flash Quantum Sequencer beta" oledImage="/images/arythmatik/beta/QuantumSequencer_OLED.gif" >}}
 
 </div>
 
@@ -220,7 +220,7 @@ Your Euclid slots are taken over at the first start. Euclid XOX keeps drawn patt
 - **Turn**: tempo (own clock) · **Press + turn**: MU (density / mutation) · **Click**: clock card
 - **Double click**: BIG BANG (new universe, click again to confirm) · **Hold**: menu (dividers, output modes, engine ...)
 
-{{< encoder_firmware_button hex="ARYTHMATIK_RedDots" dir="beta" reversed="false" buttonText="Flash Red Dots beta" oledImage="/images/arythmatik/beta/RedDots_OLED.gif" >}}
+{{< encoder_firmware_button hex="ARYTHMATIK_RedDots" reversed="false" buttonText="Flash Red Dots beta" oledImage="/images/arythmatik/beta/RedDots_OLED.gif" >}}
 
 </div>
 
@@ -244,7 +244,7 @@ Your Euclid slots are taken over at the first start. Euclid XOX keeps drawn patt
 
 **Controls:** turn = select, click = edit, press + turn = steps of 10 · **Double click**: clear the statistics (click to undo) · **Hold**: force fate while held
 
-{{< encoder_firmware_button hex="ARYTHMATIK_xRoads" dir="beta" reversed="false" buttonText="Flash xRoads beta" oledImage="/images/arythmatik/beta/xRoads_OLED.gif" >}}
+{{< encoder_firmware_button hex="ARYTHMATIK_xRoads" reversed="false" buttonText="Flash xRoads beta" oledImage="/images/arythmatik/beta/xRoads_OLED.gif" >}}
 
 </div>
 
@@ -269,7 +269,7 @@ Your Euclid slots are taken over at the first start. Euclid XOX keeps drawn patt
 
 **Controls:** turn = select, click = edit, press + turn = coarse steps · **Double click**: twins home · **Hold**: next chaos level (click to undo)
 
-{{< encoder_firmware_button hex="ARYTHMATIK_Rendezvous" dir="beta" reversed="false" buttonText="Flash Rendezvous beta" oledImage="/images/arythmatik/beta/Rendezvous_OLED.gif" >}}
+{{< encoder_firmware_button hex="ARYTHMATIK_Rendezvous" reversed="false" buttonText="Flash Rendezvous beta" oledImage="/images/arythmatik/beta/Rendezvous_OLED.gif" >}}
 
 </div>
 
@@ -297,7 +297,7 @@ Your Euclid slots are taken over at the first start. Euclid XOX keeps drawn patt
 - **Double click**: back to step 1 · **Triple click**: dice (random jump on the map, double click to undo)
 - **Hold**: menu (tempo, clock resolution 4/8/24 PPQN, swing, trigger length, save, init)
 
-{{< encoder_firmware_button hex="ARYTHMATIK_Cartograph" dir="beta" reversed="false" buttonText="Flash Cartograph beta" oledImage="/images/arythmatik/beta/Cartograph_OLED.gif" >}}
+{{< encoder_firmware_button hex="ARYTHMATIK_Cartograph" reversed="false" buttonText="Flash Cartograph beta" oledImage="/images/arythmatik/beta/Cartograph_OLED.gif" >}}
 
 </div>
 
@@ -325,7 +325,7 @@ Your Euclid slots are taken over at the first start. Euclid XOX keeps drawn patt
 - **Edit view:** turn / press + turn = move the cursor, click = toggle the cell, double click = next layer (seed, outputs 1-6), triple click = clear the layer (asks first)
 - **Outputs:** OUT1-5 = trigger sets 1-5, OUT6 = set 6 or end of cycle
 
-{{< encoder_firmware_button hex="ARYTHMATIK_aColony" dir="beta" reversed="false" buttonText="Flash aColony beta" oledImage="/images/arythmatik/beta/aColony_OLED.gif" >}}
+{{< encoder_firmware_button hex="ARYTHMATIK_aColony" reversed="false" buttonText="Flash aColony beta" oledImage="/images/arythmatik/beta/aColony_OLED.gif" >}}
 
 </div>
 
