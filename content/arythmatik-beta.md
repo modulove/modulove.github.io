@@ -114,7 +114,7 @@ New firmware to try before it is released. Everything here is new and may still 
 
 <div class="firmware-section">
 
-## Diptych (beta b2, formerly DualGrids)
+## Diptych (beta b3, formerly DualGrids)
 
 <div class="firmware-header">
   <div class="firmware-image">🗺️</div>
@@ -124,7 +124,7 @@ New firmware to try before it is released. Everything here is new and may still 
       <li>Two drum maps on the full screen: every cell of a 16 x 8 grid blends four EDM patterns (House, Techno, D&B, Trap)</li>
       <li>Each grid plays kick, snare and hi-hat: grid 1 on outputs 1-3, grid 2 on outputs 4-6</li>
       <li>Move the cursors through the maps; fill and probability per voice</li>
-      <li>Clock mode LINKED (both grids from CLK, RST = reset) or DUAL (grid 1 from RST, grid 2 from CLK, independent tempos)</li>
+      <li>Clock mode LINKED (both grids from CLK, RST = reset) or DUAL (grid 1 from CLK, grid 2 from RST, independent tempos)</li>
     </ul>
   </div>
 </div>
