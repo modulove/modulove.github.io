@@ -1,3 +1,5 @@
+{{- /* Params: hex (required), buttonText, oledImage, lgt="true" (release has <hex>.lgt8f328p.hex), dir (default "releases").
+       Flashing: layouts/partials/nano-flasher.html (auto-detects board, bootloader and speed). */ -}}
 {{ if .Get "hex" }}
 {{ if .Get "oledImage" }}
 <div class="oled-preview-container">
@@ -5,70 +7,11 @@
 </div>
 {{ end }}
 
-<div class="flash-firmware" data-hex-base="{{ .Get "hex" | safeURL }}">
-  <button
-    class="flash-button upload-button flash-button-old-bootloader"
-    arduino-uploader
-    hex-href='/releases/{{ .Get "hex" | safeURL }}.nanoOldBootloader.hex'
-    board="nanoOldBootloader"
-  >
-    <span class="button-icon">⬆️</span>
-    {{ with .Get "buttonText" }}{{ . | plainify }}{{ else -}} Upload Firmware {{ end }}
-    <span class="upload-progress"></span>
-  </button>
-
-  <!-- Progress Bar (hidden until upload starts) -->
-  <div class="upload-progress-container" style="display: none;">
-    <div class="progress-bar-track">
-      <div class="progress-bar-fill"></div>
-    </div>
-    <div class="progress-stats">
-      <span class="progress-percent">0%</span>
-      <span class="progress-status">Uploading...</span>
-    </div>
-  </div>
-
-  <div class="advanced-options">
-    <label class="checkbox-label">
-      <input type="checkbox" class="bootloader-toggle">
-      <span>Use new bootloader (most Nanos after 2018)</span>
-    </label>
-{{ if eq (.Get "lgt") "true" }}
-    <label class="checkbox-label">
-      <input type="checkbox" class="lgt-toggle">
-      <span>Board is an LGT8F328P (LGT Nano clone)</span>
-    </label>
-{{ end }}
-  </div>
-
-  <!-- Hidden button for new bootloader -->
-  <button
-    class="flash-button upload-button flash-button-nano"
-    style="display: none;"
-    arduino-uploader
-    hex-href='/releases/{{ .Get "hex" | safeURL }}.nano.hex'
-    board="nano"
-  >
-    <span class="button-icon">⬆️</span>
-    {{ with .Get "buttonText" }}{{ . | plainify }}{{ else -}} Upload Firmware {{ end }}
-    <span class="upload-progress"></span>
-  </button>
-
-{{ if eq (.Get "lgt") "true" }}
-  <!-- Hidden button for LGT8F328P boards. Only rendered with lgt="true" - the
-       release must contain <hex>.lgt8f328p.hex. Same STK500 protocol as the
-       old bootloader (57600 baud); arduino-web-uploader knows the board. -->
-  <button
-    class="flash-button upload-button flash-button-lgt"
-    style="display: none;"
-    arduino-uploader
-    hex-href='/releases/{{ .Get "hex" | safeURL }}.lgt8f328p.hex'
-    board="lgt8f328p"
-  >
-    <span class="button-icon">⬆️</span>
-    {{ with .Get "buttonText" }}{{ . | plainify }}{{ else -}} Upload Firmware {{ end }} (LGT8F328P)
-    <span class="upload-progress"></span>
-  </button>
-{{ end }}
-</div>
+{{ partial "nano-flasher.html" (dict
+  "hex" (.Get "hex")
+  "dir" (default "releases" (.Get "dir"))
+  "buttonText" (.Get "buttonText")
+  "lgt" (eq (.Get "lgt") "true")
+  "universal" false
+  "reversed" false) }}
 {{ end }}

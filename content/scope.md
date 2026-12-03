@@ -95,7 +95,7 @@ SCOPE is a **visual analysis tool** for your Eurorack system. View your CV and a
 
 [🛠️ Configure SCOPE Settings](/config/scope.html){: .button}
 
-> **LGT8F328P boards:** the SCOPE v2 firmware also runs on LGT8F328P Nano-compatible boards (SCOPE v2.5). Tick **Board is an LGT8F328P** below the button before flashing one - it uses a different build.
+> **LGT8F328P boards:** the SCOPE v2 firmware also runs on LGT8F328P Nano-compatible boards (SCOPE v2.5). The flasher recognises an LGT8F328P board by itself and uses the LGT build.
 
 {{< firmware_button hex="SCOPEv2" buttonText="Flash SCOPE v2 Firmware" lgt="true" oledImage="https://dl.modulove.de/module/scope/img/SCOPE_Firmware_UI_Main_887x512.png" >}}
 
@@ -128,7 +128,7 @@ SCOPE is a **visual analysis tool** for your Eurorack system. View your CV and a
 
 **Back to the oscilloscope:** flash the SCOPE v2 firmware above. Your SCOPE settings are kept.
 
-> **LGT8F328P boards:** tick **Board is an LGT8F328P** below the button before flashing.
+> **LGT8F328P boards:** The flasher recognises an LGT8F328P board by itself and uses the LGT build.
 
 {{< firmware_button hex="SCOPE_DOOM" buttonText="Flash SCOPE DOOM" lgt="true" oledImage="/images/scope/SCOPE_DOOM_Firmware_UI_Fight_887x512.png" >}}
 
@@ -151,7 +151,7 @@ SCOPE is a **visual analysis tool** for your Eurorack system. View your CV and a
 - Connect your Module or the Arduino Nano to your computer via USB
 
 ### 2. Flash Firmware
-- Click the appropriate button above (Nano, Old Bootloader, or LGT8F328P - pick the matching option under the button first)
+- Click the button above. The flasher finds the board type (Nano or LGT8F328P) and its bootloader by itself
 - Your browser will prompt you to select the serial port
 - Select the port corresponding to your Arduino
 - Wait for the upload to complete (typically 10-30 seconds)
@@ -221,8 +221,7 @@ The configuration tool allows you to:
 
 **Module doesn't respond:**
 - Check power connections
-- Verify correct board selection (Nano, Old Bootloader or LGT8F328P)
-- Try the opposite bootloader version
+- Flash again and read the message under the button: it shows which board was found and what to try next
 
 **Wrong encoder direction:**
 - Use Global Settings menu to reverse encoder direction

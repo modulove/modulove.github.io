@@ -1,4 +1,7 @@
-{{- $dir := default "releases" (.Get "dir") -}}
+{{- /* A-RYTH-MATIK firmware. Params: hex (required), buttonText, oledImage, dir (default "releases"),
+       reversed="false" (no "reversed encoder" option: the firmware sets the direction in its own menu).
+       One .nano.hex runs on the ATmega328P and the LGT8F328P Nano; the option picks <hex>.nano.reversed.hex.
+       Flashing: layouts/partials/nano-flasher.html (auto-detects board, bootloader and speed). */ -}}
 {{ if .Get "hex" }}
 {{ if .Get "oledImage" }}
 <div class="oled-preview-container">
@@ -6,77 +9,11 @@
 </div>
 {{ end }}
 
-<div class="flash-firmware" data-hex-base="{{ .Get "hex" | safeURL }}" data-has-reversed="true">
-  <!-- Normal encoder buttons -->
-  <button
-    class="flash-button upload-button flash-button-old-bootloader"
-    arduino-uploader
-    hex-href='/{{ $dir }}/{{ .Get "hex" | safeURL }}.nanoOldBootloader.hex'
-    board="nanoOldBootloader"
-  >
-    <span class="button-icon">⬆️</span>
-    {{ with .Get "buttonText" }}{{ . | plainify }}{{ else -}} Upload Firmware {{ end }}
-    <span class="upload-progress"></span>
-  </button>
-
-  <button
-    class="flash-button upload-button flash-button-nano"
-    style="display: none;"
-    arduino-uploader
-    hex-href='/{{ $dir }}/{{ .Get "hex" | safeURL }}.nano.hex'
-    board="nano"
-  >
-    <span class="button-icon">⬆️</span>
-    {{ with .Get "buttonText" }}{{ . | plainify }}{{ else -}} Upload Firmware {{ end }}
-    <span class="upload-progress"></span>
-  </button>
-
-  <!-- Reversed encoder buttons -->
-  <div class="reversed-encoder-section" style="display: none;">
-    <button
-      class="flash-button upload-button flash-button-reversed-old"
-      arduino-uploader
-      hex-href='/{{ $dir }}/{{ .Get "hex" | safeURL }}.nanoOldBootloader.reversed.hex'
-      board="nanoOldBootloader"
-    >
-      <span class="button-icon">⬆️</span>
-      {{ with .Get "buttonText" }}{{ . | plainify }}{{ else -}} Upload Firmware {{ end }} (Reversed Encoder)
-      <span class="upload-progress"></span>
-    </button>
-
-    <button
-      class="flash-button upload-button flash-button-reversed"
-      style="display: none;"
-      arduino-uploader
-      hex-href='/{{ $dir }}/{{ .Get "hex" | safeURL }}.nano.reversed.hex'
-      board="nano"
-    >
-      <span class="button-icon">⬆️</span>
-      {{ with .Get "buttonText" }}{{ . | plainify }}{{ else -}} Upload Firmware {{ end }} (Reversed Encoder)
-      <span class="upload-progress"></span>
-    </button>
-  </div>
-
-  <!-- Progress Bar (hidden until upload starts) -->
-  <div class="upload-progress-container" style="display: none;">
-    <div class="progress-bar-track">
-      <div class="progress-bar-fill"></div>
-    </div>
-    <div class="progress-stats">
-      <span class="progress-percent">0%</span>
-      <span class="progress-status">Uploading...</span>
-    </div>
-  </div>
-
-  <div class="advanced-options">
-    <label class="checkbox-label">
-      <input type="checkbox" class="bootloader-toggle">
-      <span>Use new bootloader (most Nanos after 2018)</span>
-    </label>
-    <label class="checkbox-label">
-      <input type="checkbox" class="encoder-toggle">
-      <span>Use reversed encoder direction</span>
-    </label>
-  </div>
-</div>
+{{ partial "nano-flasher.html" (dict
+  "hex" (.Get "hex")
+  "dir" (default "releases" (.Get "dir"))
+  "buttonText" (.Get "buttonText")
+  "lgt" false
+  "universal" true
+  "reversed" (ne (.Get "reversed") "false")) }}
 {{ end }}
