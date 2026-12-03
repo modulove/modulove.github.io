@@ -14,13 +14,74 @@ description: "Beta firmware for A-RYTH-MATIK testers: new concepts and upcoming 
 
 New firmware to try before it is released. Everything here is new and may still change; each one shows "beta" and its version on the start screen.
 
-**How to flash:** exactly as on the [firmware page](/arythmatik/): connect the module by USB (Eurorack power off) and press the button. The flasher finds the board (Arduino Nano or LGT8F328P) and its bootloader by itself; the same files run on both. Euclid, Diptych, Cartograph and aColony set the encoder direction in their own menu, so they have no "reversed encoder" option.
+**How to flash:** exactly as on the [firmware page](/arythmatik/): connect the module by USB (Eurorack power off) and press the button. The flasher finds the board (Arduino Nano or LGT8F328P) and its bootloader by itself; the same files run on both. Euclid, Diptych, Cartograph and aColony set the encoder direction in their own menu, BeatSeq and Zeitmaschine in the module setup, so they have no "reversed encoder" option.
+
+**Module setup (BeatSeq, Zeitmaschine):** hold the encoder button while switching the module on. ENCODER: turn the knob clockwise, the module finds out which encoder it has. PANEL: normal or upside down (display turned, CLK and RST swapped, OUT1-3 swapped with OUT4-6). SAVE: click. The setup belongs to the module and stays when you flash other firmware.
 
 **Going back:** flash any firmware from the [firmware page](/arythmatik/) at any time.
 
 **Feedback:** tell us what you patched, what you heard and anything that felt odd, and which beta you used (the version on the start screen). Open an issue on [GitHub](https://github.com/modulove/A-RYTH-MATIK/issues) and put "beta" and the firmware name in the title.
 
 **Source:** every beta has its own folder in the [A-RYTH-MATIK repository](https://github.com/modulove/A-RYTH-MATIK/tree/main/Firmware), for example [ARYTHMATIK_Euclid-beta](https://github.com/modulove/A-RYTH-MATIK/tree/main/Firmware/ARYTHMATIK_Euclid-beta). Cartograph, Red Dots and aColony contain GPL-3.0 code or data and are licensed under the GPL-3.0; see the LICENSE file in their folders.
+
+---
+
+<div class="firmware-section">
+
+## BeatSeq (beta b1)
+
+<div class="firmware-header">
+  <div class="firmware-image">🎛️</div>
+  <div class="firmware-description">
+    <h4>Concept</h4>
+    <ul>
+      <li>A drum sequencer with accents: three voices (BD, SD, HH) on OUT1-3, their accents on OUT4-6. An accented step fires the voice and its accent together</li>
+      <li>8 patterns of 16 steps; every step is off, a hit or an accent. Length 1-16 per pattern; a new pattern starts when the playing one ends</li>
+      <li>A chain of up to 16 patterns, internal clock (30-300 BPM) or CLK, swing 50-75 %</li>
+      <li>Six example patterns to start with (4/4, breakbeat, half-time, four-on-the-floor, fill, tresillo)</li>
+      <li>Inspired by Beat of SignalFunctionSet for VCV Rack</li>
+    </ul>
+  </div>
+</div>
+
+**Controls:**
+- **Turn**: move the cursor along the steps · **Click**: off, hit, accent · **Press + turn**: next or previous voice row
+- **Hold**: menu (pattern, length, chain, tempo, clock, swing, run, copy, clear, save) · in the menu turn = select, click = edit, hold = back
+
+**Please test:** editing, the chain and pattern switching, an external clock at CLK (also fast), RST, swing, and that patterns are kept after switching off.
+
+{{< encoder_firmware_button hex="ARYTHMATIK_BeatSeq" dir="beta" reversed="false" buttonText="Flash BeatSeq beta" oledImage="/images/arythmatik/beta/BeatSeq_OLED.gif" >}}
+
+</div>
+
+---
+
+<div class="firmware-section">
+
+## Zeitmaschine (beta b1)
+
+<div class="firmware-header">
+  <div class="firmware-image">⏱️</div>
+  <div class="firmware-description">
+    <h4>Concept</h4>
+    <ul>
+      <li>A master clock: internal tempo 20-300 BPM, or a clock at CLK with 1, 2, 4, 8 or 24 PPQN (the measured tempo is shown)</li>
+      <li>Six outputs, each with its own rate (x8 to /32), an 8-step mask, a gate length (trigger or 10-90 %) and a mode: clock, reset or run</li>
+      <li>Swing 50-75 %; start and stop on the module or at RST (reset or run/stop)</li>
+      <li>Inspired by Count of SignalFunctionSet for VCV Rack</li>
+    </ul>
+  </div>
+</div>
+
+**Controls:**
+- **Turn**: select (tempo, swing, clock source, PPQN, RST mode, then rate, steps, gate and mode of each output) · **Click**: edit / done · **Press + turn**: coarse steps
+- **Hold 1 s**: start / stop · **Double click**: all outputs start again on the next beat
+
+**Please test:** rates and step masks against a reference, swing, start/stop, RST in both modes, an external clock at different PPQN, and that settings are kept after switching off.
+
+{{< encoder_firmware_button hex="ARYTHMATIK_Zeitmaschine" dir="beta" reversed="false" buttonText="Flash Zeitmaschine beta" oledImage="/images/arythmatik/beta/Zeitmaschine_OLED.gif" >}}
+
+</div>
 
 ---
 
