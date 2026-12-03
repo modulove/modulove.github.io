@@ -114,6 +114,37 @@ New firmware to try before it is released. Everything here is new and may still 
 
 <div class="firmware-section">
 
+## Euclid XOX (beta b1)
+
+<div class="firmware-header">
+  <div class="firmware-image">✏️</div>
+  <div class="firmware-description">
+    <h4>Concept</h4>
+    <ul>
+      <li>Euclid with a step editor: every channel plays its Euclidean rhythm or a pattern you draw step by step, XOX style</li>
+      <li>The editor starts from the Euclidean pattern that was playing; OFFSET still rotates a drawn pattern, changing HITS makes the channel Euclidean again</li>
+      <li>Mute mode: pick channels one by one and mute or unmute them</li>
+      <li>Autosave: 10 s after the last change the working state is saved and comes back at power-up, drawn patterns included</li>
+      <li>Based on EUCLID + XOX by Joaquín Contreras Soto, a community fork (<a href="https://github.com/jkocontreras/A-RYTH-MATIK/tree/eucli-xox">jkocontreras/A-RYTH-MATIK</a>), on the Euclid beta b3 engine</li>
+    </ul>
+  </div>
+</div>
+
+**Controls (in addition to Euclid):**
+- **Channel menu**: after PROB comes the XOX editor: turn = cursor, click = step on/off, hold = back
+- **M**: click = mute mode (turn = channel, click = mute/unmute, hold = leave) · hold = mute all, click = unmute all
+- **Hold on a channel** in the top menu: mute / unmute it
+
+Your Euclid slots are taken over at the first start. Euclid XOX keeps drawn patterns in its slots, so after going back to Euclid the slots start fresh with the presets.
+
+{{< encoder_firmware_button hex="ARYTHMATIK_Euclid-XOX" dir="beta" reversed="false" buttonText="Flash Euclid XOX beta" oledImage="/images/arythmatik/beta/EuclidXOX_OLED.gif" >}}
+
+</div>
+
+---
+
+<div class="firmware-section">
+
 ## Diptych (beta b3, formerly DualGrids)
 
 <div class="firmware-header">
