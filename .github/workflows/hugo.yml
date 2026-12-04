@@ -81,7 +81,8 @@ jobs:
           mkdir -p releases
 
           # Function to download firmware from a repository
-          # Downloads new files and updates existing files if size differs (new release)
+          # Downloads every asset of the latest release and stores it if it is new or its content
+          # changed. Files are never deleted, so the uploader keeps working for older firmware.
           download_firmware() {
             local repo=$1
             local extension=$2
@@ -102,27 +103,27 @@ jobs:
 
             echo "Found $asset_count assets in release $(echo "$RELEASE" | jq -r '.tag_name')"
 
-            # Extract asset info (name, size, url) for specified extension
-            echo "$RELEASE" | jq -r ".assets[] | select(.name | endswith(\"$extension\")) | \"\(.name)|\(.size)|\(.browser_download_url)\"" | while IFS='|' read -r filename remote_size url; do
+            # Extract asset info (name, url) for specified extension
+            echo "$RELEASE" | jq -r ".assets[] | select(.name | endswith(\"$extension\")) | \"\(.name)|\(.browser_download_url)\"" | while IFS='|' read -r filename url; do
               if [ ! -z "$url" ] && [ "$url" != "null" ]; then
                 local_file="releases/$filename"
 
-                # Get local file size (0 if doesn't exist)
-                if [ -f "$local_file" ]; then
-                  local_size=$(stat -c%s "$local_file" 2>/dev/null || stat -f%z "$local_file" 2>/dev/null || echo "0")
+                # Download to a temporary file and compare the content byte for byte: a new build
+                # can have exactly the same size as the old one, so the size does not tell.
+                # A failed download leaves the stored file untouched.
+                tmp_file=$(mktemp)
+                if ! wget -q -O "$tmp_file" "$url" || [ ! -s "$tmp_file" ]; then
+                  echo "ERROR: Failed to download $url"
+                  rm -f "$tmp_file"
+                elif [ ! -f "$local_file" ]; then
+                  echo "NEW: $filename ($(stat -c%s "$tmp_file") bytes)"
+                  mv "$tmp_file" "$local_file" && chmod 644 "$local_file"
+                elif ! cmp -s "$tmp_file" "$local_file"; then
+                  echo "UPDATE: $filename changed"
+                  mv "$tmp_file" "$local_file" && chmod 644 "$local_file"
                 else
-                  local_size=0
-                fi
-
-                # Download if file doesn't exist OR if size differs (indicates new version)
-                if [ ! -f "$local_file" ]; then
-                  echo "NEW: Downloading $filename (${remote_size} bytes)"
-                  wget -q -O "$local_file" "$url" || echo "ERROR: Failed to download $url"
-                elif [ "$local_size" != "$remote_size" ]; then
-                  echo "UPDATE: $filename changed (local: ${local_size} bytes -> remote: ${remote_size} bytes)"
-                  wget -q -O "$local_file" "$url" || echo "ERROR: Failed to download $url"
-                else
-                  echo "OK: $filename is up to date (${local_size} bytes)"
+                  echo "OK: $filename is up to date"
+                  rm -f "$tmp_file"
                 fi
               fi
             done
