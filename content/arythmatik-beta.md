@@ -145,6 +145,41 @@ Your Euclid slots are taken over at the first start. Euclid XOX keeps drawn patt
 
 <div class="firmware-section">
 
+## Trigger Looper (beta b1)
+
+<div class="firmware-header">
+  <div class="firmware-image">🔁</div>
+  <div class="firmware-description">
+    <h4>Concept</h4>
+    <ul>
+      <li>A six-track trigger looper: record hits live with the encoder or at RST, or place them step by step, one output per track</li>
+      <li>One-loop takes and continuous overdubs; the last overdub can be undone</li>
+      <li>Ratchets per step: 1-16 hits, spread over 25-100 % of the step, even or accelerating</li>
+      <li>Two patterns A/B of 1-32 steps each, pattern switch at the loop start, fills from RST, live mutes</li>
+      <li>Internal clock 40-240 BPM or CLK; patterns are kept after switching off</li>
+      <li>By Mathias (s0ca), a community firmware (<a href="https://github.com/s0ca/A-RYTH-MATIK_CFW">s0ca/A-RYTH-MATIK_CFW</a>)</li>
+    </ul>
+  </div>
+</div>
+
+**Controls:**
+- **Turn**: select a track · **Click**: arm a one-loop take (REC from the next step 1) · **Hold 1 s**: continuous overdub (DUB), the same again ends it
+- **Hold + turn clockwise**: menu (patterns A/B, clock source, tempo, start/stop, edit track, undo, clear) · **Hold + turn counterclockwise**: mute screen
+- **Edit track**: turn = cursor, click = step on/off, hold + turn = the step's ratchet, hold = leave and save
+- **Hold 2 s** during playback: clear the selected track · **RST**: records hits during a take, starts a fill during playback
+
+The full manual is in the [firmware's README](https://github.com/modulove/A-RYTH-MATIK/tree/main/Firmware/ARYTHMATIK_TriggerLooper).
+
+**Please test:** takes and overdubs with the encoder and at RST, ratchets at different tempos and with an external clock, A/B switching and fills, mutes, and that patterns are kept after switching off.
+
+{{< encoder_firmware_button hex="ARYTHMATIK_TriggerLooper" reversed="false" buttonText="Flash Trigger Looper beta" oledImage="/images/arythmatik/beta/TriggerLooper_OLED.gif" >}}
+
+</div>
+
+---
+
+<div class="firmware-section">
+
 ## Diptych (beta b3, formerly DualGrids)
 
 <div class="firmware-header">
