@@ -180,6 +180,101 @@ The full manual is in the [firmware's README](https://github.com/modulove/A-RYTH
 
 <div class="firmware-section">
 
+## Trigger Router (beta b1)
+
+<div class="firmware-header">
+  <div class="firmware-image">🔀</div>
+  <div class="firmware-description">
+    <h4>Concept</h4>
+    <ul>
+      <li>Distributes the hits at CLK across the six outputs; RST restarts or steers the routing</li>
+      <li>Groups: each output plays 0-16 hits in a row before the next one takes over</li>
+      <li>Steps: a loop of 1-16 steps, each an output or a rest</li>
+      <li>Interval: the time since the previous hit picks the output (adjustable bounds, 5-1000 ms)</li>
+      <li>Switch: all hits to one output, RST moves on to the next · Random: weighted draw, optionally never the same output twice</li>
+      <li>By Mathias (s0ca), a community firmware (<a href="https://github.com/s0ca/A-RYTH-MATIK_CFW">s0ca/A-RYTH-MATIK_CFW</a>)</li>
+    </ul>
+  </div>
+</div>
+
+**Controls:**
+- **Home**: turn = mode · click = settings of the mode
+- **Settings**: turn = select a row · click = edit / done · hold 0.6 s = back home
+
+The full manual is in the [firmware's README](https://github.com/modulove/A-RYTH-MATIK/tree/main/Firmware/ARYTHMATIK_TriggerRouter).
+
+**Please test:** every mode with a drum pattern or a fast clock at CLK, RST in each mode, changing settings while hits keep coming, and very close hits on one output.
+
+{{< encoder_firmware_button hex="ARYTHMATIK_TriggerRouter" reversed="false" buttonText="Flash Trigger Router beta" oledImage="/images/arythmatik/beta/TriggerRouter_OLED.gif" >}}
+
+</div>
+
+---
+
+<div class="firmware-section">
+
+## Collision (beta b1)
+
+<div class="firmware-header">
+  <div class="firmware-image">💥</div>
+  <div class="firmware-description">
+    <h4>Concept</h4>
+    <ul>
+      <li>Two clocks or trigger patterns, at CLK and at RST, become rhythmic events</li>
+      <li>Two hits within the window (2-50 ms) meet: OUT1, plus OUT4 when CLK came first or OUT5 when RST came first</li>
+      <li>A hit that meets nothing is isolated: OUT2 for CLK, OUT3 for RST; OUT6 fires once for every event</li>
+      <li>Two clocks at slightly different tempos drift from isolated hits into meetings and back again</li>
+      <li>By Mathias (s0ca), a community firmware (<a href="https://github.com/s0ca/A-RYTH-MATIK_CFW">s0ca/A-RYTH-MATIK_CFW</a>)</li>
+    </ul>
+  </div>
+</div>
+
+**Controls:**
+- **Turn**: window 2-50 ms (20 ms at power-on) · **Click**: diagnostics (overflows, skipped triggers, queue use) and back
+
+The full manual is in the [firmware's README](https://github.com/modulove/A-RYTH-MATIK/tree/main/Firmware/ARYTHMATIK_Collision).
+
+**Please test:** two clocks at slightly different tempos, two drum patterns against each other, different windows, and dense bursts on both inputs.
+
+{{< encoder_firmware_button hex="ARYTHMATIK_Collision" reversed="false" buttonText="Flash Collision beta" oledImage="/images/arythmatik/beta/Collision_OLED.gif" >}}
+
+</div>
+
+---
+
+<div class="firmware-section">
+
+## Patch Responder (beta b1)
+
+<div class="firmware-header">
+  <div class="firmware-image">📨</div>
+  <div class="firmware-description">
+    <h4>Concept</h4>
+    <ul>
+      <li>A pulse at CLK starts a phrase of four steps; each step sends a trigger to another module and waits for its answer at RST</li>
+      <li>The answer can be an envelope's end-of-cycle (EOC) pulse, a burst, any trigger: the patch sets the timing</li>
+      <li>OUT1 fires at every step, OUT2-5 mark steps 1-4, OUT6 fires when the fourth answer arrives</li>
+      <li>No answer within 2 s, or RST stuck high: the display shows the fault; click to rearm</li>
+      <li>By Mathias (s0ca), a community firmware (<a href="https://github.com/s0ca/A-RYTH-MATIK_CFW">s0ca/A-RYTH-MATIK_CFW</a>)</li>
+    </ul>
+  </div>
+</div>
+
+**Controls:**
+- **Click**: rearm after a fault · everything else comes from the patch
+
+The full manual is in the [firmware's README](https://github.com/modulove/A-RYTH-MATIK/tree/main/Firmware/ARYTHMATIK_PatchResponder).
+
+**Please test:** OUT1 into an AD envelope with its EOC at RST at different decay times, other modules as the answer, and the two faults (answer cable unplugged, RST held high).
+
+{{< encoder_firmware_button hex="ARYTHMATIK_PatchResponder" reversed="false" buttonText="Flash Patch Responder beta" oledImage="/images/arythmatik/beta/PatchResponder_OLED.gif" >}}
+
+</div>
+
+---
+
+<div class="firmware-section">
+
 ## Diptych (beta b3, formerly DualGrids)
 
 <div class="firmware-header">
